@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATMOS Weather Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- LOADER PAGE -->
+<div class="loader-overlay" id="loader">
+    <div class="loader-art">
+        <div class="loader-sun"></div>
+        <div class="loader-cloud"></div>
+    </div>
+    <div class="loader-logo">ATMOS<span>.</span></div>
+    <p class="loader-text" id="loaderText">Fetching latest forecast...</p>
+    <div class="loader-bar">
+        <div class="loader-bar-fill"></div>
+    </div>
+</div>
+
+<div class="container">
+
+<header>
+    <div class="logo">ATMOS<span>.</span></div>
+
+    <div class="search">
+        <input id="cityInput" value="Coimbatore"
+               placeholder="Enter city name">
+        <button onclick="searchWeather()">Search</button>
+    </div>
+</header>
+
+<main class="dashboard">
+
+<!-- CURRENT WEATHER -->
+<section class="panel">
+    <p class="label">Current weather</p>
+
+    <h1 class="city" id="city">Coimbatore</h1>
+    <p class="date" id="date"></p>
+
+    <div class="weather-art" id="art">
+        <div class="sun"></div>
+        <div class="cloud"></div>
+    </div>
+
+    <div class="temperature">
+        <span id="temperature">--</span>°
+    </div>
+
+    <p class="description" id="description">Loading weather...</p>
+
+    <p class="feels">
+        Feels like <span id="feels">--</span>°
+    </p>
+
+    <div class="metrics">
+        <div class="metric">
+            <div class="icon">💧</div>
+            <p>Humidity</p>
+            <strong id="humidity">--%</strong>
+        </div>
+
+        <div class="metric">
+            <div class="icon">💨</div>
+            <p>Wind</p>
+            <strong id="wind">--</strong>
+        </div>
+
+        <div class="metric">
+            <div class="icon">☀️</div>
+            <p>UV Index</p>
+            <strong id="uv">N/A</strong>
+        </div>
+    </div>
+
+    <p class="status" id="status">Connecting...</p>
+</section>
+
+<!-- WEATHER DETAILS -->
+<section class="panel">
+
+    <div class="section-title">
+        <h2>Today's Forecast</h2>
+        <span>3-Hour Steps</span>
+    </div>
+
+    <div class="hourly" id="hourly">
+        <div class="hour"><small>Now</small><div class="icon">🌤️</div><strong>--°</strong></div>
+        <div class="hour"><small>Next</small><div class="icon">☀️</div><strong>--°</strong></div>
+        <div class="hour"><small>Next</small><div class="icon">⛅</div><strong>--°</strong></div>
+        <div class="hour"><small>Next</small><div class="icon">🌧️</div><strong>--°</strong></div>
+        <div class="hour"><small>Next</small><div class="icon">☀️</div><strong>--°</strong></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-title">
+        <h2>Weather Highlights</h2>
+        <span>Today</span>
+    </div>
+
+    <div class="highlights">
+        <div class="highlight">
+            <p>🌡️ FEELS LIKE</p>
+            <h2 id="feelHighlight">--°</h2>
+        </div>
+
+        <div class="highlight">
+            <p>💧 HUMIDITY</p>
+            <h2 id="humidityHighlight">--%</h2>
+        </div>
+
+        <div class="highlight">
+            <p>💨 WIND SPEED</p>
+            <h2 id="windHighlight">--</h2>
+        </div>
+
+        <div class="highlight">
+            <p>☀️ UV INDEX</p>
+            <h2 id="uvHighlight">N/A</h2>
+        </div>
+    </div>
+
+    <div class="sun-card">
+        <h3>☀️ Sun Schedule</h3>
+        <div class="sun-times">
+            <span>Sunrise<br><strong id="sunrise">--:--</strong></span>
+            <span>Sunset<br><strong id="sunset">--:--</strong></span>
+        </div>
+        <div class="sun-line"></div>
+    </div>
+</section>
+
+<!-- FIVE DAY FORECAST -->
+<section class="panel right">
+
+    <div class="section-title">
+        <h2>5-Day Forecast</h2>
+        <span>Weekly</span>
+    </div>
+
+    <div class="forecast" id="forecast">
+        Loading forecast...
+    </div>
+
+</section>
+
+</main>
+
+<footer> ATMOS WEATHER STUDIO 2026 @ Developed by  Kaviarasu</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
